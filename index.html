@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Revelación · Baby Acosta Molas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Great+Vibes&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8f6ef;
+      --card: #ffffff;
+      --sage: #6f8f72;
+      --sage-dark: #557058;
+      --gold: #b89146;
+      --text: #3f3a34;
+      --muted: #7a7267;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 14px 50px;
+    }
+
+    .container {
+      max-width: 440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(63, 58, 52, 0.06);
+    }
+
+    .script-title {
+      font-family: 'Great Vibes', cursive;
+      color: var(--sage);
+      font-size: 2.3rem;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .animals { font-size: 2.4rem; letter-spacing: 6px; margin-bottom: 6px; }
+
+    .tictac {
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: 6px;
+      font-size: 1rem;
+      color: var(--gold);
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .clock {
+      width: 190px;
+      height: 190px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      border: 6px solid var(--gold);
+      background: linear-gradient(90deg, #e7f2fa 50%, #fcebf0 50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 12px rgba(0,0,0,0.05);
+    }
+
+    .clock-monogram { font-family: 'Great Vibes', cursive; font-size: 2.8rem; color: var(--sage); line-height: 1; }
+    .clock-sub { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--text); margin-top: 8px; }
+    .hero-invite { font-family: 'Cormorant Garamond', serif; letter-spacing: 2px; font-size: 0.95rem; text-transform: uppercase; color: var(--muted); }
+    .hero-name { font-family: 'Great Vibes', cursive; font-size: 3.1rem; color: var(--sage); margin: 8px 0; line-height: 1.05; }
+    .hero-date { font-family: 'Cormorant Garamond', serif; letter-spacing: 2px; font-size: 1rem; color: var(--text); text-transform: uppercase; }
+
+    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+    .cd-box { background: var(--bg); border-radius: 14px; padding: 12px 6px; }
+    .cd-num { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600; color: var(--gold); line-height: 1; }
+    .cd-label { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+    .btn-row { display: flex; gap: 10px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid var(--sage);
+      transition: transform 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--sage); color: #fff; width: 100%; }
+    .btn-primary:hover { background: var(--sage-dark); }
+    .btn-outline { background: transparent; color: var(--sage); }
+
+    .teams { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .team-btn {
+      border: 3px solid transparent;
+      border-radius: 18px;
+      padding: 18px 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .team-girl { background: #f2c4cf; }
+    .team-boy  { background: #b4d2ea; }
+    .team-btn .emoji { display: block; font-size: 1.8rem; margin-bottom: 6px; }
+    .team-btn.selected { border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.1); }
+    .vote-status { margin-top: 10px; font-size: 0.9rem; color: var(--sage-dark); font-weight: 600; min-height: 20px; }
+
+    form { text-align: left; margin-top: 10px; display: flex; flex-direction: column; gap: 14px; }
+    label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 5px; color: var(--text); }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #dfd9cc;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.98rem;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--sage); }
+
+    .feedback { margin-top: 12px; padding: 12px; border-radius: 12px; font-size: 0.92rem; font-weight: 600; display: none; }
+    .feedback.ok { display: block; background: #e8f3e9; color: #2f5b35; }
+    .feedback.err { display: block; background: #fdecec; color: #8b2e2e; }
+    .footer { text-align: center; padding-top: 6px; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <div class="animals">🐵 🦁 🦒 🐘</div>
+      <div class="tictac">TIC · TAC · TIC · TAC</div>
+      <div class="clock">
+        <div class="clock-monogram">A M</div>
+        <div class="clock-sub">¿niño o niña?</div>
+      </div>
+      <div class="hero-invite">Te invitamos a la revelación de</div>
+      <div class="hero-name">Baby Acosta<br>Molas</div>
+      <div class="hero-date">Sábado 9 de enero · 17 h</div>
+    </section>
+
+    <section class="card">
+      <h2 class="script-title">La cuenta regresiva</h2>
+      <div class="countdown">
+        <div class="cd-box"><div class="cd-num" id="d">--</div><div class="cd-label">días</div></div>
+        <div class="cd-box"><div class="cd-num" id="h">--</div><div class="cd-label">horas</div></div>
+        <div class="cd-box"><div class="cd-num" id="m">--</div><div class="cd-label">min</div></div>
+        <div class="cd-box"><div class="cd-num" id="s">--</div><div class="cd-label">seg</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="script-title">¿Cuándo y dónde?</h2>
+      <p style="font-weight:700; margin-top:6px;">📅 Sábado 9 de enero de 2027</p>
+      <p style="color:var(--muted);">🕔 17:00 h</p>
+      <p style="font-weight:700; margin-top:10px;">📍 Puerto Marco</p>
+      <p style="color:var(--muted);">Hernandarias</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" style="width:auto;" href="https://maps.google.com/?q=Puerto+Marco+Hernandarias+Paraguay" target="_blank">Ver ubicación</a>
+        <a class="btn btn-outline" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Revelaci%C3%B3n+Baby+Acosta+Molas&dates=20270109T200000Z/20270110T000000Z&location=Puerto+Marco,+Hernandarias" target="_blank">Agendar</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="script-title">Dress code</h2>
+      <p style="font-weight:700; margin-bottom:6px;">Fresco y cómodo</p>
+      <p style="color:var(--muted); font-size:0.95rem;">🌿 Elegí ropa cómoda y fresca para disfrutar junto al lago. ¡El color lo elegís vos!</p>
+    </section>
+
+    <section class="card">
+      <h2 class="script-title">¿De qué equipo sos?</h2>
+      <div class="teams">
+        <button type="button" class="team-btn team-girl" id="btnGirl" onclick="selectTeam('Team Niña')">
+          <span class="emoji">🎀</span>
+          Team Niña
+        </button>
+        <button type="button" class="team-btn team-boy" id="btnBoy" onclick="selectTeam('Team Niño')">
+          <span class="emoji">🧢</span>
+          Team Niño
+        </button>
+      </div>
+      <div class="vote-status" id="voteStatus"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="script-title">Confirmá tu presencia</h2>
+      <form id="rsvpForm">
+        <div>
+          <label for="nombre">Nombre y apellido</label>
+          <input type="text" id="nombre" required placeholder="Ej: Juan Pérez" />
+        </div>
+        <div>
+          <label for="invitadoPor">¿Invitado/a de parte de?</label>
+          <select id="invitadoPor" required>
+            <option value="">Elegí una opción</option>
+            <option value="Liz">Liz</option>
+            <option value="Ariel">Ariel</option>
+          </select>
+        </div>
+        <div>
+          <label for="asiste">¿Venís?</label>
+          <select id="asiste">
+            <option value="Sí">¡Sí, ahí estaré!</option>
+            <option value="No">No podré asistir</option>
+          </select>
+        </div>
+        <div>
+          <label for="cantidad">¿Cuántas personas en total?</label>
+          <input type="number" id="cantidad" min="1" max="15" value="1" required />
+        </div>
+        <div>
+          <label for="acompanantes">¿Con quiénes venís? (opcional)</label>
+          <textarea id="acompanantes" rows="2" placeholder="Ej: Con mi esposa y 2 niños"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" id="submitBtn">Confirmar asistencia</button>
+      </form>
+      <div id="feedback" class="feedback"></div>
+    </section>
+
+    <footer class="footer">
+      <div class="animals">🐘 🦁 🐵</div>
+      <div class="script-title">¡Te esperamos!</div>
+    </footer>
+  </main>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzXcrZ6B3Ahw47-c8vIA-JkJnU9DdV6UnbEiLcWmU4V8KYdygMIJRnSDQ8Ugt6DRb1n/exec";
+
+    const eventDate = new Date("2027-01-09T17:00:00-03:00").getTime();
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, eventDate - now);
+      document.getElementById("d").textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, "0");
+      document.getElementById("h").textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, "0");
+      document.getElementById("m").textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, "0");
+      document.getElementById("s").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    let selectedTeam = "Sin voto";
+    function selectTeam(team) {
+      selectedTeam = team;
+      document.getElementById("btnGirl").classList.toggle("selected", team === "Team Niña");
+      document.getElementById("btnBoy").classList.toggle("selected", team === "Team Niño");
+      document.getElementById("voteStatus").textContent = "Elegiste: " + team;
+    }
+
+    document.getElementById("rsvpForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      const fb = document.getElementById("feedback");
+
+      btn.disabled = true;
+      btn.textContent = "Enviando...";
+      fb.className = "feedback";
+      fb.style.display = "none";
+
+      const payload = {
+        nombre: document.getElementById("nombre").value.trim(),
+        invitadoPor: document.getElementById("invitadoPor").value,
+        asiste: document.getElementById("asiste").value,
+        cantidad: document.getElementById("cantidad").value,
+        acompanantes: document.getElementById("acompanantes").value.trim(),
+        voto: selectedTeam
+      };
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        fb.className = "feedback ok";
+        fb.textContent = "¡Listo! Tu confirmación y tu voto ya quedaron registrados.";
+        fb.style.display = "block";
+        document.getElementById("rsvpForm").reset();
+      } catch (err) {
+        fb.className = "feedback err";
+        fb.textContent = "Hubo un problema al enviar. Intentá de nuevo en un momento.";
+        fb.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Confirmar asistencia";
+      }
+    });
+  </script>
+</body>
+</html>
